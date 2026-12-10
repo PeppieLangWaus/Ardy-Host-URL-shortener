@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import crypto from 'crypto';
 import { config } from '../config/env';
+import { getClientIp } from '../utils/clientIp';
 
 function timingSafeEqual(a: string, b: string): boolean {
   const bufA = Buffer.from(a);
@@ -17,6 +18,8 @@ function timingSafeEqual(a: string, b: string): boolean {
 export function requireApiKey(req: Request, res: Response, next: NextFunction): void {
   const provided = req.headers['x-api-key'];
   if (typeof provided !== 'string' || !timingSafeEqual(provided, config.apiKey)) {
+    const reason = provided === undefined ? 'missing' : 'wrong';
+    console.warn(`[auth] rejected ${reason} API key ip=${getClientIp(req)} path=${req.path}`);
     res.status(401).json({ error: 'Invalid or missing API key' });
     return;
   }
