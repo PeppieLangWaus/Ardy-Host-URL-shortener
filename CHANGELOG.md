@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-10
+### Security
+- Update vulnerable dependencies, including the ones that handle incoming requests (Express, body-parser, proxy-addr, qs).
+
 ## [1.0.2] - 2026-12-10
 ### Added
 - Log rejected API key attempts on link creation, with the client IP and path but never the submitted key.
