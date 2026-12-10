@@ -32,11 +32,15 @@ describe('POST /api/links', () => {
   });
 
   it('rejects requests with the wrong API key', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     const res = await request(app)
       .post('/api/links')
       .set('X-API-Key', 'wrong-key')
       .send({ url: setupUrl() });
     expect(res.status).toBe(401);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('rejected wrong API key ip='));
+    expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('wrong-key'));
+    warn.mockRestore();
   });
 
   it('rejects a url outside the allowed prefix', async () => {
