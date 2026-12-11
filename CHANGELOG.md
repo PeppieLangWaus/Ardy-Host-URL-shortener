@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-11
+### Fixed
+- Update the container image to Node 24 on Alpine to pick up security fixes.
+
 ## [1.0.3] - 2026-12-10
 ### Security
 - Update vulnerable dependencies, including the ones that handle incoming requests (Express, body-parser, proxy-addr, qs).

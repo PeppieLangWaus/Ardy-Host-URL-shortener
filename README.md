@@ -105,7 +105,7 @@ expired.
   Docker image, and no risk of a missing prebuilt binary for some
   platform/arch/Node-version combination. This is also why `package.json`
   requires `node >=22.5.0` and the Dockerfile is pinned to
-  `node:22-bookworm-slim`. Expect one `ExperimentalWarning: SQLite is an
+  `node:24-alpine`. Expect one `ExperimentalWarning: SQLite is an
   experimental feature` line in the logs at boot — that's expected and
   harmless, not an error.
 - **Default port is 3002, not 3000.** `splash-helper-backend` (and
